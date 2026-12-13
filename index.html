@@ -1,1581 +1,2448 @@
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moksh Bhargava — Software Developer & AI/ML Enthusiast</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-  :root {
-    --bg: #0a0a0b;
-    --bg-2: #0f0f12;
-    --surface: #14141a;
-    --surface-2: #1c1c24;
-    --border: #26262e;
-    --border-light: #34343e;
-    --fg: #f4f4f5;
-    --muted: #7a7a85;
-    --muted-2: #a8a8b3;
-    --accent: #d4ff4f;
-    --accent-dim: #a8cc3f;
-    --accent-glow: rgba(212, 255, 79, 0.45);
-    --accent-2: #ff8c42;
-    --accent-3: #6ee7ff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
-  .font-mono { font-family: 'JetBrains Mono', monospace; }
-  
-  .grid-bg {
-    background-image: 
-      linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
-    background-size: 80px 80px;
-  }
-  
-  .noise {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    pointer-events: none;
-    animation: float 22s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(40px, -40px) scale(1.1); }
-    66% { transform: translate(-30px, 30px) scale(0.92); }
-  }
-  
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.875rem 1.5rem;
-    border-radius: 0.5rem;
-    font-weight: 500;
-    font-size: 0.875rem;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-    cursor: pointer;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: #0a0a0b;
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px -8px var(--accent-glow);
-  }
-  .btn-secondary {
-    background: transparent;
-    color: var(--fg);
-    border-color: var(--border-light);
-  }
-  .btn-secondary:hover {
-    background: var(--surface);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .btn-ghost {
-    background: var(--surface);
-    color: var(--fg);
-    border-color: var(--border);
-  }
-  .btn-ghost:hover {
-    background: var(--surface-2);
-    border-color: var(--muted);
-  }
-  
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    overflow: hidden;
-  }
-  .card:hover {
-    border-color: var(--border-light);
-    transform: translateY(-4px);
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-  .card:hover::before { opacity: 1; }
-  
-  .skill-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 0.95rem;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 0.825rem;
-    font-family: 'JetBrains Mono', monospace;
-    transition: all 0.3s;
-    color: var(--muted-2);
-  }
-  .skill-tag:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .skill-tag.learning {
-    border-color: rgba(255, 140, 66, 0.4);
-    color: var(--accent-2);
-  }
-  .skill-tag.learning:hover {
-    border-color: var(--accent-2);
-    color: var(--accent-2);
-  }
-  
-  .section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-  }
-  .section-label::before {
-    content: '';
-    width: 28px;
-    height: 1px;
-    background: var(--accent);
-  }
-  
-  .nav-link {
-    color: var(--muted-2);
-    font-size: 0.875rem;
-    transition: color 0.3s;
-    position: relative;
-    text-decoration: none;
-  }
-  .nav-link:hover { color: var(--fg); }
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: var(--accent);
-    transition: width 0.3s;
-  }
-  .nav-link:hover::after { width: 100%; }
-  
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: relative;
-    box-shadow: 0 0 12px var(--accent);
-    flex-shrink: 0;
-  }
-  .pulse-dot::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1px solid var(--accent);
-    animation: pulse 2.2s ease-out infinite;
-  }
-  @keyframes pulse {
-    0% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(2.8); }
-  }
-  
-  .timeline-item {
-    position: relative;
-    padding-left: 2.25rem;
-    padding-bottom: 2.5rem;
-  }
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 6px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--accent);
-    z-index: 2;
-  }
-  .timeline-item::after {
-    content: '';
-    position: absolute;
-    left: 6px;
-    top: 22px;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(180deg, var(--border-light), transparent);
-  }
-  .timeline-item:last-child::after { display: none; }
-  
-  .cursor-blink {
-    display: inline-block;
-    width: 3px;
-    height: 0.9em;
-    background: var(--accent);
-    margin-left: 3px;
-    animation: blink 1s infinite;
-    vertical-align: middle;
-  }
-  @keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
-  }
-  
-  .toast {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%) translateY(120px);
-    background: var(--surface);
-    border: 1px solid var(--border-light);
-    color: var(--fg);
-    padding: 0.9rem 1.4rem;
-    border-radius: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    z-index: 100;
-    opacity: 0;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
-    font-size: 0.875rem;
-    max-width: 90vw;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  
-  .project-num {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 5rem;
-    font-weight: 700;
-    background: linear-gradient(180deg, var(--accent) 0%, transparent 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 0.9;
-    opacity: 0.4;
-    transition: opacity 0.4s;
-  }
-  .card:hover .project-num, .project-card:hover .project-num { opacity: 1; }
-  
-  .mobile-menu {
-    transform: translateX(100%);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .mobile-menu.open { transform: translateX(0); }
-  
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-  
-  ::selection { background: var(--accent); color: var(--bg); }
-  
-  .marquee-track {
-    display: flex;
-    gap: 3rem;
-    animation: marquee 35s linear infinite;
-    white-space: nowrap;
-    width: max-content;
-  }
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  
-  .stat-num {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 2.75rem;
-    font-weight: 700;
-    color: var(--fg);
-    line-height: 1;
-  }
-  
-  .glass {
-    background: rgba(10, 10, 11, 0.72);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid var(--border);
-  }
-  
-  .feature-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    padding: 0.4rem 0;
-    font-size: 0.875rem;
-    color: var(--muted-2);
-  }
-  .feature-item i {
-    color: var(--accent);
-    font-size: 0.7rem;
-    margin-top: 0.45rem;
-    flex-shrink: 0;
-  }
-  
-  .lift {
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, background 0.4s;
-  }
-  .lift:hover {
-    transform: translateY(-6px);
-    border-color: var(--border-light);
-  }
-  
-  .achievement-card {
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    padding: 1.75rem;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s;
-  }
-  .achievement-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
-  }
-  .achievement-card::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -30%;
-    width: 250px;
-    height: 250px;
-    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.5s;
-    pointer-events: none;
-  }
-  .achievement-card:hover::after { opacity: 0.18; }
-  
-  .gradient-text {
-    background: linear-gradient(135deg, var(--accent) 0%, #e8ff8a 50%, var(--accent) 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shine 5s linear infinite;
-  }
-  @keyframes shine {
-    0% { background-position: 0% center; }
-    100% { background-position: 200% center; }
-  }
-  
-  .scroll-indicator {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-  }
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(180deg, var(--accent), transparent);
-    animation: scrollDown 2s ease-in-out infinite;
-  }
-  @keyframes scrollDown {
-    0% { transform: scaleY(0); transform-origin: top; }
-    50% { transform: scaleY(1); transform-origin: top; }
-    51% { transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
-  }
-  
-  .progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 2px;
-    background: var(--accent);
-    z-index: 200;
-    width: 0%;
-    transition: width 0.1s;
-    box-shadow: 0 0 10px var(--accent-glow);
-  }
-  
-  .code-window {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
-  }
-  .code-header {
-    background: var(--surface-2);
-    padding: 0.65rem 1rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .code-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-  }
-  .code-body { padding: 1.25rem; line-height: 1.8; }
-  .code-keyword { color: #ff8c42; }
-  .code-string { color: var(--accent); }
-  .code-comment { color: var(--muted); font-style: italic; }
-  .code-fn { color: var(--accent-3); }
-  .code-prop { color: #c084fc; }
-  
-  .cert-badge {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.9rem 1rem;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 0.6rem;
-    transition: all 0.3s;
-    font-size: 0.85rem;
-  }
-  .cert-badge:hover {
-    border-color: var(--accent);
-    transform: translateX(4px);
-  }
-  .cert-badge i {
-    color: var(--accent);
-    font-size: 0.9rem;
-  }
-  
-  .contact-method {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    transition: all 0.4s;
-    text-decoration: none;
-    color: var(--fg);
-  }
-  .contact-method:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
-    background: var(--surface-2);
-  }
-  .contact-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 0.6rem;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent);
-    font-size: 1.25rem;
-    flex-shrink: 0;
-    transition: all 0.3s;
-  }
-  .contact-method:hover .contact-icon {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-  }
-  
-  @media (max-width: 768px) {
-    .stat-num { font-size: 2rem; }
-    .project-num { font-size: 3.5rem; }
-    .scroll-indicator { display: none; }
-  }
-  
-  .hero-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    opacity: 0.6;
-  }
-  
-  .floating-tag {
-    position: absolute;
-    padding: 0.5rem 0.9rem;
-    background: rgba(20, 20, 26, 0.85);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--border-light);
-    border-radius: 999px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--muted-2);
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    animation: floatTag 6s ease-in-out infinite;
-  }
-  @keyframes floatTag {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
-  
-  .underline-grow {
-    position: relative;
-    display: inline-block;
-  }
-  .underline-grow::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.4s ease;
-  }
-  .underline-grow:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-  
-</style>
-</head>
-<body>
-<div class="noise"></div>
-<div class="progress-bar" id="progressBar"></div>
-
-<!-- Navigation -->
-<nav class="glass fixed top-0 left-0 right-0 z-50">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
-    <a href="#home" class="flex items-center gap-2.5 group">
-      <div class="w-9 h-9 rounded-lg bg-[var(--accent)] flex items-center justify-center font-display font-bold text-[var(--bg)] text-lg transition-transform group-hover:rotate-12">M</div>
-      <div class="hidden sm:block">
-        <div class="font-display font-semibold text-sm leading-none">Moksh Bhargava</div>
-        <div class="font-mono text-[10px] text-[var(--muted)] mt-0.5">software_dev.exe</div>
-      </div>
-    </a>
-    <div class="hidden md:flex items-center gap-8">
-      <a href="#home" class="nav-link">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#education" class="nav-link">Education</a>
-      <a href="#certifications" class="nav-link">Certifications</a>
-      <a href="#contact" class="btn btn-primary !py-2 !px-4">Get In Touch</a>
-    </div>
-    <button id="menuBtn" class="md:hidden text-[var(--fg)] text-xl w-10 h-10 flex items-center justify-center rounded-lg border border-[var(--border)]">
-      <i class="fa-solid fa-bars"></i>
-    </button>
-  </div>
-</nav>
-
-<!-- Mobile Menu -->
-<div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-[var(--bg)] flex flex-col items-center justify-center gap-6 md:hidden">
-  <button id="closeMenu" class="absolute top-6 right-6 text-2xl w-12 h-12 flex items-center justify-center rounded-lg border border-[var(--border)]">
-    <i class="fa-solid fa-xmark"></i>
-  </button>
-  <a href="#home" class="mobile-link font-display text-2xl">Home</a>
-  <a href="#about" class="mobile-link font-display text-2xl">About</a>
-  <a href="#skills" class="mobile-link font-display text-2xl">Skills</a>
-  <a href="#projects" class="mobile-link font-display text-2xl">Projects</a>
-  <a href="#education" class="mobile-link font-display text-2xl">Education</a>
-  <a href="#certifications" class="mobile-link font-display text-2xl">Certifications</a>
-  <a href="#contact" class="mobile-link font-display text-2xl text-[var(--accent)]">Contact</a>
-</div>
-
-<!-- Hero -->
-<section id="home" class="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden">
-  <div class="absolute inset-0 grid-bg z-0"></div>
-  <canvas id="heroCanvas" class="hero-canvas"></canvas>
-  <div class="orb" style="width: 500px; height: 500px; background: var(--accent-glow); top: 10%; left: -10%; opacity: 0.25;"></div>
-  <div class="orb" style="width: 400px; height: 400px; background: rgba(110, 231, 255, 0.3); bottom: 5%; right: -5%; opacity: 0.18; animation-delay: -7s;"></div>
-  
-  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
-    <div class="grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[var(--border-light)] bg-[var(--surface)] mb-8 reveal">
-          <span class="pulse-dot"></span>
-          <span class="font-mono text-xs text-[var(--muted-2)]">Available for opportunities · 2026 graduate</span>
-        </div>
-        
-        <div class="font-mono text-sm text-[var(--accent)] mb-4 reveal">// Hi there, I'm</div>
-        <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] mb-6 reveal">
-          Moksh<br>Bhargava<span class="text-[var(--accent)]">.</span>
-        </h1>
-        <div class="text-xl sm:text-2xl lg:text-3xl text-[var(--muted-2)] font-light mb-8 reveal">
-          <span id="typedRole" class="font-display font-medium text-[var(--fg)]"></span><span class="cursor-blink"></span>
-        </div>
-        <p class="text-base sm:text-lg text-[var(--muted-2)] max-w-2xl mb-10 leading-relaxed reveal">
-          I build responsive web experiences and explore how artificial intelligence can solve real-world problems. With a foundation in Java, frontend development, and computer science, I'm continuously expanding my skills in Python and machine learning.
-        </p>
-        
-        <div class="flex flex-wrap gap-3 reveal">
-          <a href="#projects" class="btn btn-primary">
-            <i class="fa-solid fa-code-branch"></i>
-            View My Projects
-          </a>
-          <button id="resumeBtn" class="btn btn-secondary">
-            <i class="fa-solid fa-file-arrow-down"></i>
-            Download Resume
-          </button>
-          <a href="#contact" class="btn btn-ghost">
-            <i class="fa-solid fa-paper-plane"></i>
-            Get In Touch
-          </a>
-        </div>
-        
-        <div class="grid grid-cols-3 gap-6 mt-14 max-w-md reveal">
-          <div>
-            <div class="stat-num" data-count="2026">2026</div>
-            <div class="font-mono text-xs text-[var(--muted)] mt-1.5">Graduating</div>
-          </div>
-          <div>
-            <div class="stat-num gradient-text">7.51</div>
-            <div class="font-mono text-xs text-[var(--muted)] mt-1.5">CGPA</div>
-          </div>
-          <div>
-            <div class="stat-num" data-count="10">10+</div>
-            <div class="font-mono text-xs text-[var(--muted)] mt-1.5">Certifications</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="lg:col-span-5 hidden lg:block reveal">
-        <div class="relative">
-          <div class="floating-tag" style="top: -20px; left: 10%; animation-delay: 0s;">
-            <i class="fa-brands fa-java text-[var(--accent-2)]"></i> Java
-          </div>
-          <div class="floating-tag" style="top: 30%; right: -10px; animation-delay: -2s;">
-            <i class="fa-brands fa-python text-[var(--accent-3)]"></i> Python
-          </div>
-          <div class="floating-tag" style="bottom: 10%; left: -10px; animation-delay: -4s;">
-            <i class="fa-brands fa-js text-[var(--accent)]"></i> JavaScript
-          </div>
-          
-          <div class="code-window">
-            <div class="code-header">
-              <span class="code-dot" style="background: #ff5f56;"></span>
-              <span class="code-dot" style="background: #ffbd2e;"></span>
-              <span class="code-dot" style="background: #27c93f;"></span>
-              <span class="font-mono text-xs text-[var(--muted)] ml-2">developer.js</span>
-            </div>
-            <div class="code-body">
-              <div><span class="code-comment">// meet the developer</span></div>
-              <div><span class="code-keyword">const</span> <span class="code-fn">developer</span> = {</div>
-              <div>&nbsp;&nbsp;<span class="code-prop">name</span>: <span class="code-string">'Moksh Bhargava'</span>,</div>
-              <div>&nbsp;&nbsp;<span class="code-prop">role</span>: <span class="code-string">'Software Dev'</span>,</div>
-              <div>&nbsp;&nbsp;<span class="code-prop">focus</span>: [<span class="code-string">'AI'</span>, <span class="code-string">'ML'</span>, <span class="code-string">'Web'</span>],</div>
-              <div>&nbsp;&nbsp;<span class="code-prop">location</span>: <span class="code-string">'Bhopal, IN'</span>,</div>
-              <div>&nbsp;&nbsp;<span class="code-prop">status</span>: <span class="code-string">'open_to_work'</span>,</div>
-              <div>&nbsp;&nbsp;<span class="code-fn">solve</span>(problem) {</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> problem.<span class="code-fn">breakdown</span>()</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="code-fn">map</span>(p => p.<span class="code-fn">solve</span>())</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="code-fn">join</span>(<span class="code-string">'·'</span>);</div>
-              <div>&nbsp;&nbsp;}</div>
-              <div>};</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="scroll-indicator hidden md:flex">
-    <span>SCROLL</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- Marquee -->
-<div class="border-y border-[var(--border)] py-5 overflow-hidden bg-[var(--bg-2)]">
-  <div class="marquee-track">
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Java <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Python <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">JavaScript <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Data Structures <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Machine Learning <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Frontend <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">OOP <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">DBMS <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <!-- duplicate for seamless loop -->
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Java <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Python <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">JavaScript <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Data Structures <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Machine Learning <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">Frontend <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">OOP <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-    <span class="font-display text-2xl text-[var(--muted)] flex items-center gap-3">DBMS <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i></span>
-  </div>
-</div>
-
-<!-- About -->
-<section id="about" class="relative py-24 lg:py-32 overflow-hidden">
-  <div class="orb" style="width: 400px; height: 400px; background: var(--accent-glow); top: 20%; right: -10%; opacity: 0.12;"></div>
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
-      <div class="lg:col-span-5 reveal">
-        <div class="section-label mb-6">01 / About</div>
-        <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-8">
-          Builder, learner,<br>and <span class="gradient-text">problem solver</span>.
-        </h2>
-        
-        <div class="card p-6 mb-6">
-          <div class="flex items-center gap-4 mb-4">
-            <div class="w-12 h-12 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-              <i class="fa-solid fa-graduation-cap text-[var(--accent)]"></i>
-            </div>
-            <div>
-              <div class="font-display font-semibold">B.Tech · Computer Science</div>
-              <div class="text-sm text-[var(--muted-2)]">AI & ML Specialization · 2026</div>
-            </div>
-          </div>
-          <div class="text-sm text-[var(--muted-2)]">Lakshmi Narain College of Technology, Bhopal</div>
-        </div>
-        
-        <div class="grid grid-cols-2 gap-3">
-          <div class="card p-4">
-            <div class="font-mono text-xs text-[var(--muted)] mb-1">LOCATION</div>
-            <div class="text-sm font-medium">Bhopal, India</div>
-          </div>
-          <div class="card p-4">
-            <div class="font-mono text-xs text-[var(--muted)] mb-1">FOCUS</div>
-            <div class="text-sm font-medium">AI · ML · Web</div>
-          </div>
-          <div class="card p-4">
-            <div class="font-mono text-xs text-[var(--muted)] mb-1">STATUS</div>
-            <div class="text-sm font-medium text-[var(--accent)]">Open to work</div>
-          </div>
-          <div class="card p-4">
-            <div class="font-mono text-xs text-[var(--muted)] mb-1">ROLE</div>
-            <div class="text-sm font-medium">Entry-level</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="lg:col-span-7 reveal">
-        <div class="space-y-5 text-[var(--muted-2)] text-base lg:text-lg leading-relaxed">
-          <p>
-            I'm a <span class="text-[var(--fg)] font-medium">2026 Computer Science graduate</span> specializing in Artificial Intelligence and Machine Learning from Lakshmi Narain College of Technology, Bhopal. I have hands-on experience with Java, HTML, CSS, and JavaScript, along with a strong foundation in Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, and Computer Networks.
-          </p>
-          <p>
-            I'm currently developing my <span class="text-[var(--accent-2)] font-medium">Python skills</span> to explore opportunities in artificial intelligence, machine learning, and software development. My certifications and coursework span networking, cybersecurity, Python, and Salesforce development.
-          </p>
-          <p>
-            I enjoy solving problems, learning new technologies, and building practical applications. I'm looking for an <span class="text-[var(--fg)] font-medium">entry-level opportunity</span> where I can contribute to real-world engineering projects and grow as a developer.
-          </p>
-          <p>
-            Beyond technology, I'm a <span class="text-[var(--accent)] font-medium">competitive athlete</span> who has won multiple sprinting events, and I enjoy strategic indoor games like chess and carrom.
-          </p>
-        </div>
-        
-        <div class="grid sm:grid-cols-3 gap-4 mt-10">
-          <div class="card p-5 lift">
-            <i class="fa-solid fa-lightbulb text-[var(--accent)] text-xl mb-3"></i>
-            <div class="font-display font-semibold mb-1">Problem Solver</div>
-            <div class="text-xs text-[var(--muted)]">DSA · OOP · Algorithms</div>
-          </div>
-          <div class="card p-5 lift">
-            <i class="fa-solid fa-rocket text-[var(--accent)] text-xl mb-3"></i>
-            <div class="font-display font-semibold mb-1">Builder</div>
-            <div class="text-xs text-[var(--muted)]">Web apps · Components</div>
-          </div>
-          <div class="card p-5 lift">
-            <i class="fa-solid fa-brain text-[var(--accent)] text-xl mb-3"></i>
-            <div class="font-display font-semibold mb-1">Lifelong Learner</div>
-            <div class="text-xs text-[var(--muted)]">AI · ML · Python</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Skills -->
-<section id="skills" class="relative py-24 lg:py-32 bg-[var(--bg-2)] border-y border-[var(--border)]">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="text-center mb-16 reveal">
-      <div class="section-label justify-center mb-6" style="display: inline-flex;">02 / Skills</div>
-      <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4">
-        Technical <span class="gradient-text">arsenal</span>
-      </h2>
-      <p class="text-[var(--muted-2)] max-w-2xl mx-auto">The tools, languages, and concepts I work with every day.</p>
-    </div>
-    
-    <div class="grid md:grid-cols-2 gap-5">
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-code text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">CATEGORY 01</div>
-            <h3 class="font-display font-semibold text-lg">Programming Languages</h3>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <span class="skill-tag"><i class="fa-brands fa-java"></i>Java</span>
-          <span class="skill-tag learning"><i class="fa-brands fa-python"></i>Python<span class="text-[10px] opacity-70">·learning</span></span>
-        </div>
-      </div>
-      
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-laptop-code text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">CATEGORY 02</div>
-            <h3 class="font-display font-semibold text-lg">Frontend Development</h3>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <span class="skill-tag"><i class="fa-brands fa-html5"></i>HTML</span>
-          <span class="skill-tag"><i class="fa-brands fa-css3-alt"></i>CSS</span>
-          <span class="skill-tag"><i class="fa-brands fa-js"></i>JavaScript</span>
-        </div>
-      </div>
-      
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-microchip text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">CATEGORY 03</div>
-            <h3 class="font-display font-semibold text-lg">Computer Science</h3>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <span class="skill-tag">Data Structures & Algorithms</span>
-          <span class="skill-tag">OOP</span>
-          <span class="skill-tag">DBMS</span>
-          <span class="skill-tag">Operating Systems</span>
-          <span class="skill-tag">Computer Networks</span>
-        </div>
-      </div>
-      
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-toolbox text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">CATEGORY 04</div>
-            <h3 class="font-display font-semibold text-lg">Developer Tools</h3>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <span class="skill-tag"><i class="fa-solid fa-code"></i>VS Code</span>
-          <span class="skill-tag"><i class="fa-solid fa-code"></i>IntelliJ IDEA</span>
-          <span class="skill-tag"><i class="fa-solid fa-file-word"></i>MS Word</span>
-          <span class="skill-tag"><i class="fa-solid fa-file-powerpoint"></i>MS PowerPoint</span>
-        </div>
-      </div>
-      
-      <div class="card p-7 md:col-span-2 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-users text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">CATEGORY 05</div>
-            <h3 class="font-display font-semibold text-lg">Soft Skills</h3>
-          </div>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <i class="fa-solid fa-people-group text-[var(--accent)] text-sm"></i>
-            <span class="text-sm">Teamwork</span>
-          </div>
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <i class="fa-solid fa-clock text-[var(--accent)] text-sm"></i>
-            <span class="text-sm">Time Management</span>
-          </div>
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <i class="fa-solid fa-brain text-[var(--accent)] text-sm"></i>
-            <span class="text-sm">Critical Thinking</span>
-          </div>
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <i class="fa-solid fa-comments text-[var(--accent)] text-sm"></i>
-            <span class="text-sm">Effective Communication</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Projects -->
-<section id="projects" class="relative py-24 lg:py-32 overflow-hidden">
-  <div class="orb" style="width: 500px; height: 500px; background: var(--accent-glow); top: 30%; left: -15%; opacity: 0.1;"></div>
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6 reveal">
-      <div>
-        <div class="section-label mb-6">03 / Projects</div>
-        <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
-          Things I've <span class="gradient-text">built</span>
-        </h2>
-      </div>
-      <p class="text-[var(--muted-2)] max-w-md text-base lg:text-right">
-        Practical projects that demonstrate frontend development, component design, and clean code structure.
-      </p>
-    </div>
-    
-    <div class="space-y-6">
-      <!-- Project 1 -->
-      <div class="project-card card p-7 lg:p-10 reveal">
-        <div class="grid lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-3">
-            <div class="project-num">01</div>
-            <div class="font-mono text-xs text-[var(--accent)] mt-4 mb-2">FRONTEND WEB DEVELOPMENT</div>
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-tag !text-xs !py-1.5 !px-2.5">HTML</span>
-              <span class="skill-tag !text-xs !py-1.5 !px-2.5">CSS</span>
-              <span class="skill-tag !text-xs !py-1.5 !px-2.5">JavaScript</span>
-            </div>
-          </div>
-          <div class="lg:col-span-9">
-            <h3 class="font-display font-bold text-2xl lg:text-3xl mb-4">Food Ordering Website</h3>
-            <p class="text-[var(--muted-2)] mb-6 leading-relaxed">
-              A fully responsive food ordering website that allows users to explore restaurant menus, view food items, manage their shopping cart, and simulate order placement. Built with a mobile-first approach and reusable component architecture.
-            </p>
-            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1 mb-6">
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Restaurant menu browsing</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Food item details</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Shopping cart functionality</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Simulated order placement</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Mobile-first responsive design</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Reusable menu cards & cart components</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Cross-device compatibility</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Maintainable & extensible code structure</div>
-            </div>
-            <div class="flex items-center gap-3 text-xs text-[var(--muted)] font-mono pt-4 border-t border-[var(--border)]">
-              <i class="fa-solid fa-circle-info text-[var(--accent)]"></i>
-              Repository & live demo links available on request.
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Project 2 -->
-      <div class="project-card card p-7 lg:p-10 reveal">
-        <div class="grid lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-3">
-            <div class="project-num">02</div>
-            <div class="font-mono text-xs text-[var(--accent)] mt-4 mb-2">FRONTEND WEB DEVELOPMENT</div>
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-tag !text-xs !py-1.5 !px-2.5">HTML</span>
-              <span class="skill-tag !text-xs !py-1.5 !px-2.5">CSS</span>
-            </div>
-          </div>
-          <div class="lg:col-span-9">
-            <h3 class="font-display font-bold text-2xl lg:text-3xl mb-4">Gym Management Website</h3>
-            <p class="text-[var(--muted-2)] mb-6 leading-relaxed">
-              A multi-page fitness website that allows visitors to explore gym services, discover trainers, review membership plans, and access a registration form. Designed with consistent layouts and reusable components to reduce code duplication.
-            </p>
-            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1 mb-6">
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Gym services showcase</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Trainer profiles</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Membership plans</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Registration form</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Intuitive multi-page navigation</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Consistent page layouts</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Reusable components</div>
-              <div class="feature-item"><i class="fa-solid fa-check"></i>Reduced code duplication & improved readability</div>
-            </div>
-            <div class="flex items-center gap-3 text-xs text-[var(--muted)] font-mono pt-4 border-t border-[var(--border)]">
-              <i class="fa-solid fa-circle-info text-[var(--accent)]"></i>
-              Repository & live demo links available on request.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Education -->
-<section id="education" class="relative py-24 lg:py-32 bg-[var(--bg-2)] border-y border-[var(--border)]">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="text-center mb-16 reveal">
-      <div class="section-label justify-center mb-6" style="display: inline-flex;">04 / Education</div>
-      <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4">
-        Academic <span class="gradient-text">journey</span>
-      </h2>
-    </div>
-    
-    <div class="max-w-3xl mx-auto">
-      <div class="timeline-item reveal">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-          <h3 class="font-display font-semibold text-xl">B.Tech — Computer Science (AI & ML)</h3>
-          <span class="font-mono text-xs text-[var(--accent)] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]">2022 – 2026</span>
-        </div>
-        <div class="text-[var(--muted-2)] mb-3">Lakshmi Narain College of Technology, Bhopal</div>
-        <div class="flex items-center gap-3">
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]">
-            <i class="fa-solid fa-star text-[var(--accent)] text-xs"></i>
-            <span class="font-mono text-sm"><span class="text-[var(--accent)] font-bold">7.51</span> CGPA</span>
-          </div>
-          <span class="text-xs text-[var(--muted)] font-mono">AI & ML Specialization</span>
-        </div>
-      </div>
-      
-      <div class="timeline-item reveal">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-          <h3 class="font-display font-semibold text-xl">Class XII</h3>
-          <span class="font-mono text-xs text-[var(--accent)] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]">2021</span>
-        </div>
-        <div class="text-[var(--muted-2)] mb-3">Ideal Cambridge H.S. School</div>
-        <div class="flex items-center gap-3">
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]">
-            <i class="fa-solid fa-star text-[var(--accent)] text-xs"></i>
-            <span class="font-mono text-sm"><span class="text-[var(--accent)] font-bold">90.4%</span></span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="timeline-item reveal">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-          <h3 class="font-display font-semibold text-xl">Class X</h3>
-          <span class="font-mono text-xs text-[var(--accent)] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]">2019</span>
-        </div>
-        <div class="text-[var(--muted-2)] mb-3">Sanskriti Public School</div>
-        <div class="flex items-center gap-3">
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]">
-            <i class="fa-solid fa-star text-[var(--accent)] text-xs"></i>
-            <span class="font-mono text-sm"><span class="text-[var(--accent)] font-bold">92.66%</span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Certifications -->
-<section id="certifications" class="relative py-24 lg:py-32">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="text-center mb-16 reveal">
-      <div class="section-label justify-center mb-6" style="display: inline-flex;">05 / Certifications</div>
-      <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4">
-        Credentials & <span class="gradient-text">coursework</span>
-      </h2>
-      <p class="text-[var(--muted-2)] max-w-2xl mx-auto">A focused track across networking, security, programming, and platform development.</p>
-    </div>
-    
-    <div class="grid md:grid-cols-2 gap-5">
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-network-wired text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">TRACK 01</div>
-            <h3 class="font-display font-semibold text-lg">Networking</h3>
-          </div>
-        </div>
-        <div class="space-y-2.5">
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>CCNA: Introduction to Networks</span>
-          </div>
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>CCNA: Switching, Routing and Wireless Essentials</span>
-          </div>
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>CCNA: Enterprise Networking, Security and Automation</span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-shield-halved text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">TRACK 02</div>
-            <h3 class="font-display font-semibold text-lg">Cybersecurity</h3>
-          </div>
-        </div>
-        <div class="space-y-2.5">
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>Introduction to Cybersecurity</span>
-          </div>
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>Cybersecurity Essentials</span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-brands fa-python text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">TRACK 03</div>
-            <h3 class="font-display font-semibold text-lg">Programming</h3>
-          </div>
-        </div>
-        <div class="space-y-2.5">
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>Python Essentials 1</span>
-          </div>
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>Python Essentials 2</span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="card p-7 reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-cloud text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">TRACK 04</div>
-            <h3 class="font-display font-semibold text-lg">Salesforce</h3>
-          </div>
-        </div>
-        <div class="space-y-2.5">
-          <div class="cert-badge">
-            <i class="fa-solid fa-certificate"></i>
-            <span>Salesforce Developer with Agentblazer Champion Program</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <div class="mt-8 p-4 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3 reveal">
-      <i class="fa-solid fa-circle-info text-[var(--accent)] mt-1"></i>
-      <p class="text-sm text-[var(--muted-2)]">Note: The CCNA modules listed above represent completed Cisco Networking Academy coursework and do not constitute the full CCNA certification.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Achievements -->
-<section id="achievements" class="relative py-24 lg:py-32 bg-[var(--bg-2)] border-y border-[var(--border)] overflow-hidden">
-  <div class="orb" style="width: 400px; height: 400px; background: var(--accent-glow); bottom: 10%; right: -10%; opacity: 0.12;"></div>
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
-    <div class="text-center mb-16 reveal">
-      <div class="section-label justify-center mb-6" style="display: inline-flex;">06 / Beyond Code</div>
-      <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4">
-        Achievements & <span class="gradient-text">passions</span>
-      </h2>
-    </div>
-    
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="achievement-card reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-12 h-12 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-person-running text-[var(--accent)] text-xl"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">ATHLETICS</div>
-            <h3 class="font-display font-semibold text-xl">Sprint Champion</h3>
-          </div>
-        </div>
-        <p class="text-[var(--muted-2)] mb-5">
-          Represented school as an athlete and won multiple prizes across competitive sprinting events.
-        </p>
-        <div class="grid grid-cols-3 gap-3">
-          <div class="text-center p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <div class="font-display font-bold text-2xl text-[var(--accent)]">1st</div>
-            <div class="font-mono text-[10px] text-[var(--muted)] mt-1">100 M</div>
-          </div>
-          <div class="text-center p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <div class="font-display font-bold text-2xl text-[var(--accent)]">1st</div>
-            <div class="font-mono text-[10px] text-[var(--muted)] mt-1">200 M</div>
-          </div>
-          <div class="text-center p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <div class="font-display font-bold text-2xl text-[var(--accent)]">1st</div>
-            <div class="font-mono text-[10px] text-[var(--muted)] mt-1">400 M</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="achievement-card reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-12 h-12 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-chess-knight text-[var(--accent)] text-xl"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)]">INDOOR GAMES</div>
-            <h3 class="font-display font-semibold text-xl">Strategic Thinker</h3>
-          </div>
-        </div>
-        <p class="text-[var(--muted-2)] mb-5">
-          Enjoy strategic indoor games that sharpen analytical thinking and decision-making.
-        </p>
-        <div class="space-y-3">
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <i class="fa-solid fa-chess text-[var(--accent)]"></i>
-            <div>
-              <div class="text-sm font-medium">Chess</div>
-              <div class="text-xs text-[var(--muted)]">Strategic & analytical thinking</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-            <i class="fa-solid fa-dice text-[var(--accent)]"></i>
-            <div>
-              <div class="text-sm font-medium">Carrom</div>
-              <div class="text-xs text-[var(--muted)]">Precision & strategy</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="relative py-24 lg:py-32 overflow-hidden">
-  <div class="orb" style="width: 600px; height: 600px; background: var(--accent-glow); top: 20%; left: 50%; transform: translateX(-50%); opacity: 0.15;"></div>
-  <div class="absolute inset-0 grid-bg z-0"></div>
-  
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
-    <div class="text-center mb-16 reveal">
-      <div class="section-label justify-center mb-6" style="display: inline-flex;">07 / Contact</div>
-      <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-[1.05] mb-6">
-        Let's build<br><span class="gradient-text">something together</span>.
-      </h2>
-      <p class="text-[var(--muted-2)] max-w-2xl mx-auto text-base lg:text-lg">
-        I'm interested in opportunities in software development, frontend development, and artificial intelligence. Feel free to reach out for job opportunities, collaborations, or a conversation about technology.
-      </p>
-    </div>
-    
-    <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal">
-      <a href="mailto:mokshbhargava789@gmail.com" class="contact-method">
-        <div class="contact-icon">
-          <i class="fa-solid fa-envelope"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="font-mono text-xs text-[var(--muted)] mb-1">EMAIL ME</div>
-          <div class="text-sm font-medium truncate">mokshbhargava789@gmail.com</div>
-        </div>
-        <i class="fa-solid fa-arrow-up-right-from-square text-[var(--muted)] ml-auto"></i>
-      </a>
-      
-      <a href="https://www.linkedin.com/search/results/all/?keywords=Moksh%20Bhargava" target="_blank" rel="noopener" class="contact-method">
-        <div class="contact-icon">
-          <i class="fa-brands fa-linkedin-in"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="font-mono text-xs text-[var(--muted)] mb-1">CONNECT ON LINKEDIN</div>
-          <div class="text-sm font-medium">Moksh Bhargava</div>
-        </div>
-        <i class="fa-solid fa-arrow-up-right-from-square text-[var(--muted)] ml-auto"></i>
-      </a>
-      
-      <a href="https://github.com/itsmemoksh17" target="_blank" rel="noopener" class="contact-method">
-        <div class="contact-icon">
-          <i class="fa-brands fa-github"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="font-mono text-xs text-[var(--muted)] mb-1">EXPLORE MY GITHUB</div>
-          <div class="text-sm font-medium">@itsmemoksh17</div>
-        </div>
-        <i class="fa-solid fa-arrow-up-right-from-square text-[var(--muted)] ml-auto"></i>
-      </a>
-    </div>
-    
-    <div class="mt-10 max-w-5xl mx-auto reveal">
-      <div class="card p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center">
-            <i class="fa-solid fa-phone text-[var(--accent)]"></i>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-[var(--muted)] mb-0.5">PHONE</div>
-            <a href="tel:+918303417720" class="text-sm font-medium underline-grow">+91 83034 17720</a>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)]">
-          <span class="pulse-dot"></span>
-          <span class="font-mono text-xs text-[var(--muted-2)]">Replies within 24h</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="border-t border-[var(--border)] py-12 bg-[var(--bg-2)]">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="grid md:grid-cols-3 gap-8 mb-10">
-      <div>
-        <div class="flex items-center gap-2.5 mb-4">
-          <div class="w-9 h-9 rounded-lg bg-[var(--accent)] flex items-center justify-center font-display font-bold text-[var(--bg)] text-lg">M</div>
-          <span class="font-display font-semibold">Moksh Bhargava</span>
-        </div>
-        <p class="text-sm text-[var(--muted)] max-w-xs leading-relaxed">
-          Software Developer & AI/ML Enthusiast. Building responsive web experiences and exploring artificial intelligence.
-        </p>
-      </div>
-      <div>
-        <div class="font-mono text-xs text-[var(--muted)] mb-4">NAVIGATION</div>
-        <div class="grid grid-cols-2 gap-2">
-          <a href="#home" class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition">Home</a>
-          <a href="#about" class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition">About</a>
-          <a href="#skills" class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition">Skills</a>
-          <a href="#projects" class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition">Projects</a>
-          <a href="#education" class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition">Education</a>
-          <a href="#certifications" class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition">Certifications</a>
-        </div>
-      </div>
-      <div>
-        <div class="font-mono text-xs text-[var(--muted)] mb-4">CONNECT</div>
-        <div class="flex gap-3">
-          <a href="mailto:mokshbhargava789@gmail.com" class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-          <a href="https://www.linkedin.com/search/results/all/?keywords=Moksh%20Bhargava" target="_blank" rel="noopener" class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="https://github.com/itsmemoksh17" target="_blank" rel="noopener" class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="tel:+918303417720" class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition">
-            <i class="fa-solid fa-phone"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="font-mono text-xs text-[var(--muted)]">© 2025 Moksh Bhargava. All rights reserved.</div>
-      <div class="font-mono text-xs text-[var(--muted)] flex items-center gap-2">
-        Built with <i class="fa-solid fa-heart text-[var(--accent)]"></i> and clean code
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Toast -->
-<div id="toast" class="toast">
-  <i class="fa-solid fa-circle-info text-[var(--accent)]"></i>
-  <span id="toastMsg">Resume available on request — please email me!</span>
-</div>
-
-<script>
-  // Mobile menu
-  const menuBtn = document.getElementById('menuBtn');
-  const closeMenu = document.getElementById('menuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const closeBtn = document.getElementById('closeMenu');
-  
-  menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
-  closeBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
-  document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
-  });
-  
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moksh Bhargava — Software Developer & AI/ML Enthusiast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0b;
+        --bg-2: #0f0f12;
+        --surface: #14141a;
+        --surface-2: #1c1c24;
+        --border: #26262e;
+        --border-light: #34343e;
+        --fg: #f4f4f5;
+        --muted: #7a7a85;
+        --muted-2: #a8a8b3;
+        --accent: #d4ff4f;
+        --accent-dim: #a8cc3f;
+        --accent-glow: rgba(212, 255, 79, 0.45);
+        --accent-2: #ff8c42;
+        --accent-3: #6ee7ff;
       }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-  reveals.forEach(r => observer.observe(r));
-  
-  // Progress bar
-  const progressBar = document.getElementById('progressBar');
-  window.addEventListener('scroll', () => {
-    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-    progressBar.style.width = scrolled + '%';
-  });
-  
-  // Typing effect
-  const roles = ['Software Developer', 'AI/ML Enthusiast', 'Frontend Developer', 'Problem Solver'];
-  let roleIndex = 0, charIndex = 0, deleting = false;
-  const typedEl = document.getElementById('typedRole');
-  
-  function typeRole() {
-    const current = roles[roleIndex];
-    if (deleting) {
-      charIndex--;
-      typedEl.textContent = current.substring(0, charIndex);
-      if (charIndex === 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(typeRole, 400);
-      } else {
-        setTimeout(typeRole, 40);
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
-    } else {
-      charIndex++;
-      typedEl.textContent = current.substring(0, charIndex);
-      if (charIndex === current.length) {
-        setTimeout(() => { deleting = true; typeRole(); }, 2000);
-      } else {
-        setTimeout(typeRole, 80);
+      html {
+        scroll-behavior: smooth;
       }
-    }
-  }
-  typeRole();
-  
-  // Toast
-  const toast = document.getElementById('toast');
-  const toastMsg = document.getElementById('toastMsg');
-  function showToast(msg) {
-    toastMsg.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 4000);
-  }
-  
-  // Resume button
-  document.getElementById('resumeBtn').addEventListener('click', () => {
-    showToast('Resume available on request — please email me at mokshbhargava789@gmail.com');
-  });
-  
-  // Hero canvas - particle network
-  const canvas = document.getElementById('heroCanvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let mouseX = -1000, mouseY = -1000;
-  
-  function resizeCanvas() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-  
-  function initParticles() {
-    particles = [];
-    const count = Math.min(60, Math.floor(canvas.width / 25));
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        r: Math.random() * 1.5 + 0.5
-      });
-    }
-  }
-  initParticles();
-  window.addEventListener('resize', initParticles);
-  
-  canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouseX = e.clientX - rect.left;
-    mouseY = e.clientY - rect.top;
-  });
-  canvas.addEventListener('mouseleave', () => { mouseX = -1000; mouseY = -1000; });
-  
-  function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-      
-      // mouse repel
-      const dx = p.x - mouseX;
-      const dy = p.y - mouseY;
-      const dist = Math.sqrt(dx*dx + dy*dy);
-      if (dist < 120) {
-        p.x += (dx / dist) * 0.8;
-        p.y += (dy / dist) * 0.8;
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
-      
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(212, 255, 79, 0.5)';
-      ctx.fill();
-    });
-    
-    // connections
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(212, 255, 79, ${0.15 * (1 - dist/130)})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
+      .font-display {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .font-mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.022) 1px,
+            transparent 1px
+          );
+        background-size: 80px 80px;
+      }
+
+      .noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+        animation: float 22s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(40px, -40px) scale(1.1);
+        }
+        66% {
+          transform: translate(-30px, 30px) scale(0.92);
         }
       }
-    }
-    
-    requestAnimationFrame(animateParticles);
-  }
-  animateParticles();
-  
-  // Smooth close menu on outside click
-  document.addEventListener('click', (e) => {
-    if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && e.target !== menuBtn && !menuBtn.contains(e.target)) {
-      mobileMenu.classList.remove('open');
-    }
-  });
-</script>
-</body>
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #0a0a0b;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px -8px var(--accent-glow);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--fg);
+        border-color: var(--border-light);
+      }
+      .btn-secondary:hover {
+        background: var(--surface);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .btn-ghost {
+        background: var(--surface);
+        color: var(--fg);
+        border-color: var(--border);
+      }
+      .btn-ghost:hover {
+        background: var(--surface-2);
+        border-color: var(--muted);
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .card:hover {
+        border-color: var(--border-light);
+        transform: translateY(-4px);
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .skill-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 0.95rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.825rem;
+        font-family: "JetBrains Mono", monospace;
+        transition: all 0.3s;
+        color: var(--muted-2);
+      }
+      .skill-tag:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .skill-tag.learning {
+        border-color: rgba(255, 140, 66, 0.4);
+        color: var(--accent-2);
+      }
+      .skill-tag.learning:hover {
+        border-color: var(--accent-2);
+        color: var(--accent-2);
+      }
+
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--accent);
+      }
+      .section-label::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--accent);
+      }
+
+      .nav-link {
+        color: var(--muted-2);
+        font-size: 0.875rem;
+        transition: color 0.3s;
+        position: relative;
+        text-decoration: none;
+      }
+      .nav-link:hover {
+        color: var(--fg);
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--accent);
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        position: relative;
+        box-shadow: 0 0 12px var(--accent);
+        flex-shrink: 0;
+      }
+      .pulse-dot::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 1px solid var(--accent);
+        animation: pulse 2.2s ease-out infinite;
+      }
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(2.8);
+        }
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 2.25rem;
+        padding-bottom: 2.5rem;
+      }
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--accent);
+        z-index: 2;
+      }
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 22px;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(180deg, var(--border-light), transparent);
+      }
+      .timeline-item:last-child::after {
+        display: none;
+      }
+
+      .cursor-blink {
+        display: inline-block;
+        width: 3px;
+        height: 0.9em;
+        background: var(--accent);
+        margin-left: 3px;
+        animation: blink 1s infinite;
+        vertical-align: middle;
+      }
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(120px);
+        background: var(--surface);
+        border: 1px solid var(--border-light);
+        color: var(--fg);
+        padding: 0.9rem 1.4rem;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        z-index: 100;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+        font-size: 0.875rem;
+        max-width: 90vw;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .project-num {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 5rem;
+        font-weight: 700;
+        background: linear-gradient(180deg, var(--accent) 0%, transparent 90%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 0.9;
+        opacity: 0.4;
+        transition: opacity 0.4s;
+      }
+      .card:hover .project-num,
+      .project-card:hover .project-num {
+        opacity: 1;
+      }
+
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-light);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--muted);
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: var(--bg);
+      }
+
+      .marquee-track {
+        display: flex;
+        gap: 3rem;
+        animation: marquee 35s linear infinite;
+        white-space: nowrap;
+        width: max-content;
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .stat-num {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2.75rem;
+        font-weight: 700;
+        color: var(--fg);
+        line-height: 1;
+      }
+
+      .glass {
+        background: rgba(10, 10, 11, 0.72);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.4rem 0;
+        font-size: 0.875rem;
+        color: var(--muted-2);
+      }
+      .feature-item i {
+        color: var(--accent);
+        font-size: 0.7rem;
+        margin-top: 0.45rem;
+        flex-shrink: 0;
+      }
+
+      .lift {
+        transition:
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.4s,
+          background 0.4s;
+      }
+      .lift:hover {
+        transform: translateY(-6px);
+        border-color: var(--border-light);
+      }
+
+      .achievement-card {
+        background: linear-gradient(
+          135deg,
+          var(--surface) 0%,
+          var(--surface-2) 100%
+        );
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.75rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s;
+      }
+      .achievement-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+      }
+      .achievement-card::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -30%;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(
+          circle,
+          var(--accent-glow) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.5s;
+        pointer-events: none;
+      }
+      .achievement-card:hover::after {
+        opacity: 0.18;
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          var(--accent) 0%,
+          #e8ff8a 50%,
+          var(--accent) 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 5s linear infinite;
+      }
+      @keyframes shine {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(180deg, var(--accent), transparent);
+        animation: scrollDown 2s ease-in-out infinite;
+      }
+      @keyframes scrollDown {
+        0% {
+          transform: scaleY(0);
+          transform-origin: top;
+        }
+        50% {
+          transform: scaleY(1);
+          transform-origin: top;
+        }
+        51% {
+          transform-origin: bottom;
+        }
+        100% {
+          transform: scaleY(0);
+          transform-origin: bottom;
+        }
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        background: var(--accent);
+        z-index: 200;
+        width: 0%;
+        transition: width 0.1s;
+        box-shadow: 0 0 10px var(--accent-glow);
+      }
+
+      .code-window {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+      }
+      .code-header {
+        background: var(--surface-2);
+        padding: 0.65rem 1rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .code-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+      }
+      .code-body {
+        padding: 1.25rem;
+        line-height: 1.8;
+      }
+      .code-keyword {
+        color: #ff8c42;
+      }
+      .code-string {
+        color: var(--accent);
+      }
+      .code-comment {
+        color: var(--muted);
+        font-style: italic;
+      }
+      .code-fn {
+        color: var(--accent-3);
+      }
+      .code-prop {
+        color: #c084fc;
+      }
+
+      .cert-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.9rem 1rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        transition: all 0.3s;
+        font-size: 0.85rem;
+      }
+      .cert-badge:hover {
+        border-color: var(--accent);
+        transform: translateX(4px);
+      }
+      .cert-badge i {
+        color: var(--accent);
+        font-size: 0.9rem;
+      }
+
+      .contact-method {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        transition: all 0.4s;
+        text-decoration: none;
+        color: var(--fg);
+      }
+      .contact-method:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+        background: var(--surface-2);
+      }
+      .contact-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 0.6rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        transition: all 0.3s;
+      }
+      .contact-method:hover .contact-icon {
+        background: var(--accent);
+        color: var(--bg);
+        border-color: var(--accent);
+      }
+
+      @media (max-width: 768px) {
+        .stat-num {
+          font-size: 2rem;
+        }
+        .project-num {
+          font-size: 3.5rem;
+        }
+        .scroll-indicator {
+          display: none;
+        }
+      }
+
+      .hero-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0.6;
+      }
+
+      .floating-tag {
+        position: absolute;
+        padding: 0.5rem 0.9rem;
+        background: rgba(20, 20, 26, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-light);
+        border-radius: 999px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        color: var(--muted-2);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        animation: floatTag 6s ease-in-out infinite;
+      }
+      @keyframes floatTag {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .underline-grow {
+        position: relative;
+        display: inline-block;
+      }
+      .underline-grow::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.4s ease;
+      }
+      .underline-grow:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="glass fixed top-0 left-0 right-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between"
+      >
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div
+            class="w-9 h-9 rounded-lg bg-[var(--accent)] flex items-center justify-center font-display font-bold text-[var(--bg)] text-lg transition-transform group-hover:rotate-12"
+          >
+            M
+          </div>
+          <div class="hidden sm:block">
+            <div class="font-display font-semibold text-sm leading-none">
+              Moksh Bhargava
+            </div>
+            <div class="font-mono text-[10px] text-[var(--muted)] mt-0.5">
+              software_dev.exe
+            </div>
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#certifications" class="nav-link">Certifications</a>
+          <a href="#contact" class="btn btn-primary !py-2 !px-4"
+            >Get In Touch</a
+          >
+        </div>
+        <button
+          id="menuBtn"
+          class="md:hidden text-[var(--fg)] text-xl w-10 h-10 flex items-center justify-center rounded-lg border border-[var(--border)]"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobileMenu"
+      class="mobile-menu fixed inset-0 z-40 bg-[var(--bg)] flex flex-col items-center justify-center gap-6 md:hidden"
+    >
+      <button
+        id="closeMenu"
+        class="absolute top-6 right-6 text-2xl w-12 h-12 flex items-center justify-center rounded-lg border border-[var(--border)]"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <a href="#home" class="mobile-link font-display text-2xl">Home</a>
+      <a href="#about" class="mobile-link font-display text-2xl">About</a>
+      <a href="#skills" class="mobile-link font-display text-2xl">Skills</a>
+      <a href="#projects" class="mobile-link font-display text-2xl">Projects</a>
+      <a href="#education" class="mobile-link font-display text-2xl"
+        >Education</a
+      >
+      <a href="#certifications" class="mobile-link font-display text-2xl"
+        >Certifications</a
+      >
+      <a
+        href="#contact"
+        class="mobile-link font-display text-2xl text-[var(--accent)]"
+        >Contact</a
+      >
+    </div>
+
+    <!-- Hero -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden"
+    >
+      <div class="absolute inset-0 grid-bg z-0"></div>
+      <canvas id="heroCanvas" class="hero-canvas"></canvas>
+      <div
+        class="orb"
+        style="
+          width: 500px;
+          height: 500px;
+          background: var(--accent-glow);
+          top: 10%;
+          left: -10%;
+          opacity: 0.25;
+        "
+      ></div>
+      <div
+        class="orb"
+        style="
+          width: 400px;
+          height: 400px;
+          background: rgba(110, 231, 255, 0.3);
+          bottom: 5%;
+          right: -5%;
+          opacity: 0.18;
+          animation-delay: -7s;
+        "
+      ></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <div
+              class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[var(--border-light)] bg-[var(--surface)] mb-8 reveal"
+            >
+              <span class="pulse-dot"></span>
+              <span class="font-mono text-xs text-[var(--muted-2)]"
+                >Available for opportunities · 2026 graduate</span
+              >
+            </div>
+
+            <div class="font-mono text-sm text-[var(--accent)] mb-4 reveal">
+              // Hi there, I'm
+            </div>
+            <h1
+              class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] mb-6 reveal"
+            >
+              Moksh<br />Bhargava<span class="text-[var(--accent)]">.</span>
+            </h1>
+            <div
+              class="text-xl sm:text-2xl lg:text-3xl text-[var(--muted-2)] font-light mb-8 reveal"
+            >
+              <span
+                id="typedRole"
+                class="font-display font-medium text-[var(--fg)]"
+              ></span
+              ><span class="cursor-blink"></span>
+            </div>
+            <p
+              class="text-base sm:text-lg text-[var(--muted-2)] max-w-2xl mb-10 leading-relaxed reveal"
+            >
+              I build responsive web experiences and explore how artificial
+              intelligence can solve real-world problems. With a foundation in
+              Java, frontend development, and computer science, I'm continuously
+              expanding my skills in Python and machine learning.
+            </p>
+
+            <div class="flex flex-wrap gap-3 reveal">
+              <a href="#projects" class="btn btn-primary">
+                <i class="fa-solid fa-code-branch"></i>
+                View My Projects
+              </a>
+              <a
+                href="./Resume.pdf"
+                download="Moksh-Bhargava-Resume.pdf"
+                class="btn btn-secondary"
+              >
+                <i class="fa-solid fa-file-arrow-down"></i>
+                Download Resume
+              </a>
+
+              <a
+                href="./Resume.pdf"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary"
+              >
+                <i class="fa-solid fa-eye"></i>
+                View PDF
+              </a>
+              <a href="#contact" class="btn btn-ghost">
+                <i class="fa-solid fa-paper-plane"></i>
+                Get In Touch
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6 mt-14 max-w-md reveal">
+              <div>
+                <div class="stat-num" data-count="2026">2026</div>
+                <div class="font-mono text-xs text-[var(--muted)] mt-1.5">
+                  Graduating
+                </div>
+              </div>
+              <div>
+                <div class="stat-num gradient-text">7.51</div>
+                <div class="font-mono text-xs text-[var(--muted)] mt-1.5">
+                  CGPA
+                </div>
+              </div>
+              <div>
+                <div class="stat-num" data-count="10">10+</div>
+                <div class="font-mono text-xs text-[var(--muted)] mt-1.5">
+                  Certifications
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 hidden lg:block reveal">
+            <div class="relative">
+              <div
+                class="floating-tag"
+                style="top: -20px; left: 10%; animation-delay: 0s"
+              >
+                <i class="fa-brands fa-java text-[var(--accent-2)]"></i> Java
+              </div>
+              <div
+                class="floating-tag"
+                style="top: 30%; right: -10px; animation-delay: -2s"
+              >
+                <i class="fa-brands fa-python text-[var(--accent-3)]"></i>
+                Python
+              </div>
+              <div
+                class="floating-tag"
+                style="bottom: 10%; left: -10px; animation-delay: -4s"
+              >
+                <i class="fa-brands fa-js text-[var(--accent)]"></i> JavaScript
+              </div>
+
+              <div class="code-window">
+                <div class="code-header">
+                  <span class="code-dot" style="background: #ff5f56"></span>
+                  <span class="code-dot" style="background: #ffbd2e"></span>
+                  <span class="code-dot" style="background: #27c93f"></span>
+                  <span class="font-mono text-xs text-[var(--muted)] ml-2"
+                    >developer.js</span
+                  >
+                </div>
+                <div class="code-body">
+                  <div>
+                    <span class="code-comment">// meet the developer</span>
+                  </div>
+                  <div>
+                    <span class="code-keyword">const</span>
+                    <span class="code-fn">developer</span> = {
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;<span class="code-prop">name</span>:
+                    <span class="code-string">'Moksh Bhargava'</span>,
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;<span class="code-prop">role</span>:
+                    <span class="code-string">'Software Dev'</span>,
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;<span class="code-prop">focus</span>: [<span
+                      class="code-string"
+                      >'AI'</span
+                    >, <span class="code-string">'ML'</span>,
+                    <span class="code-string">'Web'</span>],
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;<span class="code-prop">location</span>:
+                    <span class="code-string">'Bhopal, IN'</span>,
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;<span class="code-prop">status</span>:
+                    <span class="code-string">'open_to_work'</span>,
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;<span class="code-fn">solve</span>(problem) {
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword"
+                      >return</span
+                    >
+                    problem.<span class="code-fn">breakdown</span>()
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="code-fn"
+                      >map</span
+                    >(p => p.<span class="code-fn">solve</span>())
+                  </div>
+                  <div>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="code-fn"
+                      >join</span
+                    >(<span class="code-string">'·'</span>);
+                  </div>
+                  <div>&nbsp;&nbsp;}</div>
+                  <div>};</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator hidden md:flex">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div
+      class="border-y border-[var(--border)] py-5 overflow-hidden bg-[var(--bg-2)]"
+    >
+      <div class="marquee-track">
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Java <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Python
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >JavaScript
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Data Structures
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Machine Learning
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Frontend
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >OOP <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >DBMS <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <!-- duplicate for seamless loop -->
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Java <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Python
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >JavaScript
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Data Structures
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Machine Learning
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >Frontend
+          <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >OOP <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+        <span
+          class="font-display text-2xl text-[var(--muted)] flex items-center gap-3"
+          >DBMS <i class="fa-solid fa-asterisk text-[var(--accent)] text-xs"></i
+        ></span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="relative py-24 lg:py-32 overflow-hidden">
+      <div
+        class="orb"
+        style="
+          width: 400px;
+          height: 400px;
+          background: var(--accent-glow);
+          top: 20%;
+          right: -10%;
+          opacity: 0.12;
+        "
+      ></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <div class="lg:col-span-5 reveal">
+            <div class="section-label mb-6">01 / About</div>
+            <h2
+              class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-8"
+            >
+              Builder, learner,<br />and
+              <span class="gradient-text">problem solver</span>.
+            </h2>
+
+            <div class="card p-6 mb-6">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+                >
+                  <i
+                    class="fa-solid fa-graduation-cap text-[var(--accent)]"
+                  ></i>
+                </div>
+                <div>
+                  <div class="font-display font-semibold">
+                    B.Tech · Computer Science
+                  </div>
+                  <div class="text-sm text-[var(--muted-2)]">
+                    AI & ML Specialization · 2026
+                  </div>
+                </div>
+              </div>
+              <div class="text-sm text-[var(--muted-2)]">
+                Lakshmi Narain College of Technology, Bhopal
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="card p-4">
+                <div class="font-mono text-xs text-[var(--muted)] mb-1">
+                  LOCATION
+                </div>
+                <div class="text-sm font-medium">Bhopal, India</div>
+              </div>
+              <div class="card p-4">
+                <div class="font-mono text-xs text-[var(--muted)] mb-1">
+                  FOCUS
+                </div>
+                <div class="text-sm font-medium">AI · ML · Web</div>
+              </div>
+              <div class="card p-4">
+                <div class="font-mono text-xs text-[var(--muted)] mb-1">
+                  STATUS
+                </div>
+                <div class="text-sm font-medium text-[var(--accent)]">
+                  Open to work
+                </div>
+              </div>
+              <div class="card p-4">
+                <div class="font-mono text-xs text-[var(--muted)] mb-1">
+                  ROLE
+                </div>
+                <div class="text-sm font-medium">Entry-level</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <div
+              class="space-y-5 text-[var(--muted-2)] text-base lg:text-lg leading-relaxed"
+            >
+              <p>
+                I'm a
+                <span class="text-[var(--fg)] font-medium"
+                  >2026 Computer Science graduate</span
+                >
+                specializing in Artificial Intelligence and Machine Learning
+                from Lakshmi Narain College of Technology, Bhopal. I have
+                hands-on experience with Java, HTML, CSS, and JavaScript, along
+                with a strong foundation in Data Structures and Algorithms,
+                Object-Oriented Programming, Database Management Systems, and
+                Computer Networks.
+              </p>
+              <p>
+                I'm currently developing my
+                <span class="text-[var(--accent-2)] font-medium"
+                  >Python skills</span
+                >
+                to explore opportunities in artificial intelligence, machine
+                learning, and software development. My certifications and
+                coursework span networking, cybersecurity, Python, and
+                Salesforce development.
+              </p>
+              <p>
+                I enjoy solving problems, learning new technologies, and
+                building practical applications. I'm looking for an
+                <span class="text-[var(--fg)] font-medium"
+                  >entry-level opportunity</span
+                >
+                where I can contribute to real-world engineering projects and
+                grow as a developer.
+              </p>
+              <p>
+                Beyond technology, I'm a
+                <span class="text-[var(--accent)] font-medium"
+                  >competitive athlete</span
+                >
+                who has won multiple sprinting events, and I enjoy strategic
+                indoor games like chess and carrom.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 mt-10">
+              <div class="card p-5 lift">
+                <i
+                  class="fa-solid fa-lightbulb text-[var(--accent)] text-xl mb-3"
+                ></i>
+                <div class="font-display font-semibold mb-1">
+                  Problem Solver
+                </div>
+                <div class="text-xs text-[var(--muted)]">
+                  DSA · OOP · Algorithms
+                </div>
+              </div>
+              <div class="card p-5 lift">
+                <i
+                  class="fa-solid fa-rocket text-[var(--accent)] text-xl mb-3"
+                ></i>
+                <div class="font-display font-semibold mb-1">Builder</div>
+                <div class="text-xs text-[var(--muted)]">
+                  Web apps · Components
+                </div>
+              </div>
+              <div class="card p-5 lift">
+                <i
+                  class="fa-solid fa-brain text-[var(--accent)] text-xl mb-3"
+                ></i>
+                <div class="font-display font-semibold mb-1">
+                  Lifelong Learner
+                </div>
+                <div class="text-xs text-[var(--muted)]">AI · ML · Python</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section
+      id="skills"
+      class="relative py-24 lg:py-32 bg-[var(--bg-2)] border-y border-[var(--border)]"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16 reveal">
+          <div
+            class="section-label justify-center mb-6"
+            style="display: inline-flex"
+          >
+            02 / Skills
+          </div>
+          <h2
+            class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4"
+          >
+            Technical <span class="gradient-text">arsenal</span>
+          </h2>
+          <p class="text-[var(--muted-2)] max-w-2xl mx-auto">
+            The tools, languages, and concepts I work with every day.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-code text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  CATEGORY 01
+                </div>
+                <h3 class="font-display font-semibold text-lg">
+                  Programming Languages
+                </h3>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-tag"
+                ><i class="fa-brands fa-java"></i>Java</span
+              >
+              <span class="skill-tag learning"
+                ><i class="fa-brands fa-python"></i>Python<span
+                  class="text-[10px] opacity-70"
+                  >·learning</span
+                ></span
+              >
+            </div>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-laptop-code text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  CATEGORY 02
+                </div>
+                <h3 class="font-display font-semibold text-lg">
+                  Frontend Development
+                </h3>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-tag"
+                ><i class="fa-brands fa-html5"></i>HTML</span
+              >
+              <span class="skill-tag"
+                ><i class="fa-brands fa-css3-alt"></i>CSS</span
+              >
+              <span class="skill-tag"
+                ><i class="fa-brands fa-js"></i>JavaScript</span
+              >
+            </div>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-microchip text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  CATEGORY 03
+                </div>
+                <h3 class="font-display font-semibold text-lg">
+                  Computer Science
+                </h3>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-tag">Data Structures & Algorithms</span>
+              <span class="skill-tag">OOP</span>
+              <span class="skill-tag">DBMS</span>
+              <span class="skill-tag">Operating Systems</span>
+              <span class="skill-tag">Computer Networks</span>
+            </div>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-toolbox text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  CATEGORY 04
+                </div>
+                <h3 class="font-display font-semibold text-lg">
+                  Developer Tools
+                </h3>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-tag"
+                ><i class="fa-solid fa-code"></i>VS Code</span
+              >
+              <span class="skill-tag"
+                ><i class="fa-solid fa-code"></i>IntelliJ IDEA</span
+              >
+              <span class="skill-tag"
+                ><i class="fa-solid fa-file-word"></i>MS Word</span
+              >
+              <span class="skill-tag"
+                ><i class="fa-solid fa-file-powerpoint"></i>MS PowerPoint</span
+              >
+            </div>
+          </div>
+
+          <div class="card p-7 md:col-span-2 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-users text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  CATEGORY 05
+                </div>
+                <h3 class="font-display font-semibold text-lg">Soft Skills</h3>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div
+                class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <i
+                  class="fa-solid fa-people-group text-[var(--accent)] text-sm"
+                ></i>
+                <span class="text-sm">Teamwork</span>
+              </div>
+              <div
+                class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <i class="fa-solid fa-clock text-[var(--accent)] text-sm"></i>
+                <span class="text-sm">Time Management</span>
+              </div>
+              <div
+                class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <i class="fa-solid fa-brain text-[var(--accent)] text-sm"></i>
+                <span class="text-sm">Critical Thinking</span>
+              </div>
+              <div
+                class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <i
+                  class="fa-solid fa-comments text-[var(--accent)] text-sm"
+                ></i>
+                <span class="text-sm">Effective Communication</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="relative py-24 lg:py-32 overflow-hidden">
+      <div
+        class="orb"
+        style="
+          width: 500px;
+          height: 500px;
+          background: var(--accent-glow);
+          top: 30%;
+          left: -15%;
+          opacity: 0.1;
+        "
+      ></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6 reveal"
+        >
+          <div>
+            <div class="section-label mb-6">03 / Projects</div>
+            <h2
+              class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05]"
+            >
+              Things I've <span class="gradient-text">built</span>
+            </h2>
+          </div>
+          <p class="text-[var(--muted-2)] max-w-md text-base lg:text-right">
+            Practical projects that demonstrate frontend development, component
+            design, and clean code structure.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Project 1 -->
+          <div class="project-card card p-7 lg:p-10 reveal">
+            <div class="grid lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-3">
+                <div class="project-num">01</div>
+                <div class="font-mono text-xs text-[var(--accent)] mt-4 mb-2">
+                  FRONTEND WEB DEVELOPMENT
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag !text-xs !py-1.5 !px-2.5">HTML</span>
+                  <span class="skill-tag !text-xs !py-1.5 !px-2.5">CSS</span>
+                  <span class="skill-tag !text-xs !py-1.5 !px-2.5"
+                    >JavaScript</span
+                  >
+                </div>
+              </div>
+              <div class="lg:col-span-9">
+                <h3 class="font-display font-bold text-2xl lg:text-3xl mb-4">
+                  Food Ordering Website
+                </h3>
+                <p class="text-[var(--muted-2)] mb-6 leading-relaxed">
+                  A fully responsive food ordering website that allows users to
+                  explore restaurant menus, view food items, manage their
+                  shopping cart, and simulate order placement. Built with a
+                  mobile-first approach and reusable component architecture.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1 mb-6">
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Restaurant menu browsing
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Food item details
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Shopping cart functionality
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Simulated order placement
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Mobile-first responsive
+                    design
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Reusable menu cards & cart
+                    components
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Cross-device compatibility
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Maintainable & extensible
+                    code structure
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-3 text-xs text-[var(--muted)] font-mono pt-4 border-t border-[var(--border)]"
+                >
+                  <i class="fa-solid fa-circle-info text-[var(--accent)]"></i>
+                  Repository & live demo links available on request.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card card p-7 lg:p-10 reveal">
+            <div class="grid lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-3">
+                <div class="project-num">02</div>
+                <div class="font-mono text-xs text-[var(--accent)] mt-4 mb-2">
+                  FRONTEND WEB DEVELOPMENT
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag !text-xs !py-1.5 !px-2.5">HTML</span>
+                  <span class="skill-tag !text-xs !py-1.5 !px-2.5">CSS</span>
+                </div>
+              </div>
+              <div class="lg:col-span-9">
+                <h3 class="font-display font-bold text-2xl lg:text-3xl mb-4">
+                  Gym Management Website
+                </h3>
+                <p class="text-[var(--muted-2)] mb-6 leading-relaxed">
+                  A multi-page fitness website that allows visitors to explore
+                  gym services, discover trainers, review membership plans, and
+                  access a registration form. Designed with consistent layouts
+                  and reusable components to reduce code duplication.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1 mb-6">
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Gym services showcase
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Trainer profiles
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Membership plans
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Registration form
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Intuitive multi-page
+                    navigation
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Consistent page layouts
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Reusable components
+                  </div>
+                  <div class="feature-item">
+                    <i class="fa-solid fa-check"></i>Reduced code duplication &
+                    improved readability
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-3 text-xs text-[var(--muted)] font-mono pt-4 border-t border-[var(--border)]"
+                >
+                  <i class="fa-solid fa-circle-info text-[var(--accent)]"></i>
+                  Repository & live demo links available on request.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section
+      id="education"
+      class="relative py-24 lg:py-32 bg-[var(--bg-2)] border-y border-[var(--border)]"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16 reveal">
+          <div
+            class="section-label justify-center mb-6"
+            style="display: inline-flex"
+          >
+            04 / Education
+          </div>
+          <h2
+            class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4"
+          >
+            Academic <span class="gradient-text">journey</span>
+          </h2>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+          <div class="timeline-item reveal">
+            <div
+              class="flex flex-wrap items-baseline justify-between gap-2 mb-2"
+            >
+              <h3 class="font-display font-semibold text-xl">
+                B.Tech — Computer Science (AI & ML)
+              </h3>
+              <span
+                class="font-mono text-xs text-[var(--accent)] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]"
+                >2022 – 2026</span
+              >
+            </div>
+            <div class="text-[var(--muted-2)] mb-3">
+              Lakshmi Narain College of Technology, Bhopal
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]"
+              >
+                <i class="fa-solid fa-star text-[var(--accent)] text-xs"></i>
+                <span class="font-mono text-sm"
+                  ><span class="text-[var(--accent)] font-bold">7.51</span>
+                  CGPA</span
+                >
+              </div>
+              <span class="text-xs text-[var(--muted)] font-mono"
+                >AI & ML Specialization</span
+              >
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div
+              class="flex flex-wrap items-baseline justify-between gap-2 mb-2"
+            >
+              <h3 class="font-display font-semibold text-xl">Class XII</h3>
+              <span
+                class="font-mono text-xs text-[var(--accent)] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]"
+                >2021</span
+              >
+            </div>
+            <div class="text-[var(--muted-2)] mb-3">
+              Ideal Cambridge H.S. School
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]"
+              >
+                <i class="fa-solid fa-star text-[var(--accent)] text-xs"></i>
+                <span class="font-mono text-sm"
+                  ><span class="text-[var(--accent)] font-bold"
+                    >90.4%</span
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div
+              class="flex flex-wrap items-baseline justify-between gap-2 mb-2"
+            >
+              <h3 class="font-display font-semibold text-xl">Class X</h3>
+              <span
+                class="font-mono text-xs text-[var(--accent)] px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]"
+                >2019</span
+              >
+            </div>
+            <div class="text-[var(--muted-2)] mb-3">
+              Sanskriti Public School
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]"
+              >
+                <i class="fa-solid fa-star text-[var(--accent)] text-xs"></i>
+                <span class="font-mono text-sm"
+                  ><span class="text-[var(--accent)] font-bold"
+                    >92.66%</span
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="relative py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16 reveal">
+          <div
+            class="section-label justify-center mb-6"
+            style="display: inline-flex"
+          >
+            05 / Certifications
+          </div>
+          <h2
+            class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4"
+          >
+            Credentials & <span class="gradient-text">coursework</span>
+          </h2>
+          <p class="text-[var(--muted-2)] max-w-2xl mx-auto">
+            A focused track across networking, security, programming, and
+            platform development.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-network-wired text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  TRACK 01
+                </div>
+                <h3 class="font-display font-semibold text-lg">Networking</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span>CCNA: Introduction to Networks</span>
+              </div>
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span>CCNA: Switching, Routing and Wireless Essentials</span>
+              </div>
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span
+                  >CCNA: Enterprise Networking, Security and Automation</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-shield-halved text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  TRACK 02
+                </div>
+                <h3 class="font-display font-semibold text-lg">
+                  Cybersecurity
+                </h3>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span>Introduction to Cybersecurity</span>
+              </div>
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span>Cybersecurity Essentials</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-brands fa-python text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  TRACK 03
+                </div>
+                <h3 class="font-display font-semibold text-lg">Programming</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span>Python Essentials 1</span>
+              </div>
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span>Python Essentials 2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-7 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-cloud text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  TRACK 04
+                </div>
+                <h3 class="font-display font-semibold text-lg">Salesforce</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="cert-badge">
+                <i class="fa-solid fa-certificate"></i>
+                <span
+                  >Salesforce Developer with Agentblazer Champion Program</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mt-8 p-4 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3 reveal"
+        >
+          <i class="fa-solid fa-circle-info text-[var(--accent)] mt-1"></i>
+          <p class="text-sm text-[var(--muted-2)]">
+            Note: The CCNA modules listed above represent completed Cisco
+            Networking Academy coursework and do not constitute the full CCNA
+            certification.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section
+      id="achievements"
+      class="relative py-24 lg:py-32 bg-[var(--bg-2)] border-y border-[var(--border)] overflow-hidden"
+    >
+      <div
+        class="orb"
+        style="
+          width: 400px;
+          height: 400px;
+          background: var(--accent-glow);
+          bottom: 10%;
+          right: -10%;
+          opacity: 0.12;
+        "
+      ></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+        <div class="text-center mb-16 reveal">
+          <div
+            class="section-label justify-center mb-6"
+            style="display: inline-flex"
+          >
+            06 / Beyond Code
+          </div>
+          <h2
+            class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4"
+          >
+            Achievements & <span class="gradient-text">passions</span>
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="achievement-card reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-12 h-12 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i
+                  class="fa-solid fa-person-running text-[var(--accent)] text-xl"
+                ></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  ATHLETICS
+                </div>
+                <h3 class="font-display font-semibold text-xl">
+                  Sprint Champion
+                </h3>
+              </div>
+            </div>
+            <p class="text-[var(--muted-2)] mb-5">
+              Represented school as an athlete and won multiple prizes across
+              competitive sprinting events.
+            </p>
+            <div class="grid grid-cols-3 gap-3">
+              <div
+                class="text-center p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <div
+                  class="font-display font-bold text-2xl text-[var(--accent)]"
+                >
+                  1st
+                </div>
+                <div class="font-mono text-[10px] text-[var(--muted)] mt-1">
+                  100 M
+                </div>
+              </div>
+              <div
+                class="text-center p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <div
+                  class="font-display font-bold text-2xl text-[var(--accent)]"
+                >
+                  1st
+                </div>
+                <div class="font-mono text-[10px] text-[var(--muted)] mt-1">
+                  200 M
+                </div>
+              </div>
+              <div
+                class="text-center p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <div
+                  class="font-display font-bold text-2xl text-[var(--accent)]"
+                >
+                  1st
+                </div>
+                <div class="font-mono text-[10px] text-[var(--muted)] mt-1">
+                  400 M
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement-card reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-12 h-12 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i
+                  class="fa-solid fa-chess-knight text-[var(--accent)] text-xl"
+                ></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)]">
+                  INDOOR GAMES
+                </div>
+                <h3 class="font-display font-semibold text-xl">
+                  Strategic Thinker
+                </h3>
+              </div>
+            </div>
+            <p class="text-[var(--muted-2)] mb-5">
+              Enjoy strategic indoor games that sharpen analytical thinking and
+              decision-making.
+            </p>
+            <div class="space-y-3">
+              <div
+                class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <i class="fa-solid fa-chess text-[var(--accent)]"></i>
+                <div>
+                  <div class="text-sm font-medium">Chess</div>
+                  <div class="text-xs text-[var(--muted)]">
+                    Strategic & analytical thinking
+                  </div>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"
+              >
+                <i class="fa-solid fa-dice text-[var(--accent)]"></i>
+                <div>
+                  <div class="text-sm font-medium">Carrom</div>
+                  <div class="text-xs text-[var(--muted)]">
+                    Precision & strategy
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="relative py-24 lg:py-32 overflow-hidden">
+      <div
+        class="orb"
+        style="
+          width: 600px;
+          height: 600px;
+          background: var(--accent-glow);
+          top: 20%;
+          left: 50%;
+          transform: translateX(-50%);
+          opacity: 0.15;
+        "
+      ></div>
+      <div class="absolute inset-0 grid-bg z-0"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+        <div class="text-center mb-16 reveal">
+          <div
+            class="section-label justify-center mb-6"
+            style="display: inline-flex"
+          >
+            07 / Contact
+          </div>
+          <h2
+            class="font-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-[1.05] mb-6"
+          >
+            Let's build<br /><span class="gradient-text"
+              >something together</span
+            >.
+          </h2>
+          <p
+            class="text-[var(--muted-2)] max-w-2xl mx-auto text-base lg:text-lg"
+          >
+            I'm interested in opportunities in software development, frontend
+            development, and artificial intelligence. Feel free to reach out for
+            job opportunities, collaborations, or a conversation about
+            technology.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal">
+          <a href="mailto:mokshbhargava789@gmail.com" class="contact-method">
+            <div class="contact-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono text-xs text-[var(--muted)] mb-1">
+                EMAIL ME
+              </div>
+              <div class="text-sm font-medium truncate">
+                mokshbhargava789@gmail.com
+              </div>
+            </div>
+            <i
+              class="fa-solid fa-arrow-up-right-from-square text-[var(--muted)] ml-auto"
+            ></i>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/search/results/all/?keywords=Moksh%20Bhargava"
+            target="_blank"
+            rel="noopener"
+            class="contact-method"
+          >
+            <div class="contact-icon">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono text-xs text-[var(--muted)] mb-1">
+                CONNECT ON LINKEDIN
+              </div>
+              <div class="text-sm font-medium">Moksh Bhargava</div>
+            </div>
+            <i
+              class="fa-solid fa-arrow-up-right-from-square text-[var(--muted)] ml-auto"
+            ></i>
+          </a>
+
+          <a
+            href="https://github.com/itsmemoksh17"
+            target="_blank"
+            rel="noopener"
+            class="contact-method"
+          >
+            <div class="contact-icon">
+              <i class="fa-brands fa-github"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono text-xs text-[var(--muted)] mb-1">
+                EXPLORE MY GITHUB
+              </div>
+              <div class="text-sm font-medium">@itsmemoksh17</div>
+            </div>
+            <i
+              class="fa-solid fa-arrow-up-right-from-square text-[var(--muted)] ml-auto"
+            ></i>
+          </a>
+        </div>
+
+        <div class="mt-10 max-w-5xl mx-auto reveal">
+          <div
+            class="card p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center"
+              >
+                <i class="fa-solid fa-phone text-[var(--accent)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-[var(--muted)] mb-0.5">
+                  PHONE
+                </div>
+                <a
+                  href="tel:+918303417720"
+                  class="text-sm font-medium underline-grow"
+                  >+91 83034 17720</a
+                >
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)]"
+            >
+              <span class="pulse-dot"></span>
+              <span class="font-mono text-xs text-[var(--muted-2)]"
+                >Replies within 24h</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border)] py-12 bg-[var(--bg-2)]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid md:grid-cols-3 gap-8 mb-10">
+          <div>
+            <div class="flex items-center gap-2.5 mb-4">
+              <div
+                class="w-9 h-9 rounded-lg bg-[var(--accent)] flex items-center justify-center font-display font-bold text-[var(--bg)] text-lg"
+              >
+                M
+              </div>
+              <span class="font-display font-semibold">Moksh Bhargava</span>
+            </div>
+            <p class="text-sm text-[var(--muted)] max-w-xs leading-relaxed">
+              Software Developer & AI/ML Enthusiast. Building responsive web
+              experiences and exploring artificial intelligence.
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-xs text-[var(--muted)] mb-4">
+              NAVIGATION
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <a
+                href="#home"
+                class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition"
+                >Home</a
+              >
+              <a
+                href="#about"
+                class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition"
+                >About</a
+              >
+              <a
+                href="#skills"
+                class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition"
+                >Skills</a
+              >
+              <a
+                href="#projects"
+                class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition"
+                >Projects</a
+              >
+              <a
+                href="#education"
+                class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition"
+                >Education</a
+              >
+              <a
+                href="#certifications"
+                class="text-sm text-[var(--muted-2)] hover:text-[var(--accent)] transition"
+                >Certifications</a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="font-mono text-xs text-[var(--muted)] mb-4">
+              CONNECT
+            </div>
+            <div class="flex gap-3">
+              <a
+                href="mailto:mokshbhargava789@gmail.com"
+                class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition"
+              >
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/search/results/all/?keywords=Moksh%20Bhargava"
+                target="_blank"
+                rel="noopener"
+                class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a
+                href="https://github.com/itsmemoksh17"
+                target="_blank"
+                rel="noopener"
+                class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition"
+              >
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a
+                href="tel:+918303417720"
+                class="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition"
+              >
+                <i class="fa-solid fa-phone"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <div class="font-mono text-xs text-[var(--muted)]">
+            © 2025 Moksh Bhargava. All rights reserved.
+          </div>
+          <div
+            class="font-mono text-xs text-[var(--muted)] flex items-center gap-2"
+          >
+            Built with
+            <i class="fa-solid fa-heart text-[var(--accent)]"></i> and clean
+            code
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+      <i class="fa-solid fa-circle-info text-[var(--accent)]"></i>
+      <span id="toastMsg">Resume available on request — please email me!</span>
+    </div>
+
+    <script>
+      // Mobile menu
+      const menuBtn = document.getElementById("menuBtn");
+      const closeMenu = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const closeBtn = document.getElementById("closeMenu");
+
+      menuBtn.addEventListener("click", () => mobileMenu.classList.add("open"));
+      closeBtn.addEventListener("click", () =>
+        mobileMenu.classList.remove("open"),
+      );
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () =>
+          mobileMenu.classList.remove("open"),
+        );
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+      );
+      reveals.forEach((r) => observer.observe(r));
+
+      // Progress bar
+      const progressBar = document.getElementById("progressBar");
+      window.addEventListener("scroll", () => {
+        const scrolled =
+          (window.scrollY /
+            (document.documentElement.scrollHeight - window.innerHeight)) *
+          100;
+        progressBar.style.width = scrolled + "%";
+      });
+
+      // Typing effect
+      const roles = [
+        "Software Developer",
+        "AI/ML Enthusiast",
+        "Frontend Developer",
+        "Problem Solver",
+      ];
+      let roleIndex = 0,
+        charIndex = 0,
+        deleting = false;
+      const typedEl = document.getElementById("typedRole");
+
+      function typeRole() {
+        const current = roles[roleIndex];
+        if (deleting) {
+          charIndex--;
+          typedEl.textContent = current.substring(0, charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            setTimeout(typeRole, 400);
+          } else {
+            setTimeout(typeRole, 40);
+          }
+        } else {
+          charIndex++;
+          typedEl.textContent = current.substring(0, charIndex);
+          if (charIndex === current.length) {
+            setTimeout(() => {
+              deleting = true;
+              typeRole();
+            }, 2000);
+          } else {
+            setTimeout(typeRole, 80);
+          }
+        }
+      }
+      typeRole();
+
+      // Toast
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 4000);
+      }
+
+      // Resume button
+      
+
+      // Hero canvas - particle network
+      const canvas = document.getElementById("heroCanvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let mouseX = -1000,
+        mouseY = -1000;
+
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function initParticles() {
+        particles = [];
+        const count = Math.min(60, Math.floor(canvas.width / 25));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            r: Math.random() * 1.5 + 0.5,
+          });
+        }
+      }
+      initParticles();
+      window.addEventListener("resize", initParticles);
+
+      canvas.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouseX = e.clientX - rect.left;
+        mouseY = e.clientY - rect.top;
+      });
+      canvas.addEventListener("mouseleave", () => {
+        mouseX = -1000;
+        mouseY = -1000;
+      });
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          // mouse repel
+          const dx = p.x - mouseX;
+          const dy = p.y - mouseY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            p.x += (dx / dist) * 0.8;
+            p.y += (dy / dist) * 0.8;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(212, 255, 79, 0.5)";
+          ctx.fill();
+        });
+
+        // connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(212, 255, 79, ${0.15 * (1 - dist / 130)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      // Smooth close menu on outside click
+      document.addEventListener("click", (e) => {
+        if (
+          mobileMenu.classList.contains("open") &&
+          !mobileMenu.contains(e.target) &&
+          e.target !== menuBtn &&
+          !menuBtn.contains(e.target)
+        ) {
+          mobileMenu.classList.remove("open");
+        }
+      });
+    </script>
+  </body>
 </html>
