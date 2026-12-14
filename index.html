@@ -727,6 +727,129 @@
         transform: scaleX(1);
         transform-origin: left;
       }
+      /* Mobile contact cards and footer links */
+
+      @media (max-width: 768px), (max-width: 960px) and (pointer: coarse) {
+        /* Responsive contact grid */
+        #contact .grid {
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 20rem), 1fr)
+          );
+          gap: 0.75rem;
+        }
+
+        /* Contact cards */
+        #contact .contact-method {
+          display: grid;
+          grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+          min-width: 0;
+          gap: 0.75rem;
+          padding: 0.875rem;
+          border-radius: 0.875rem;
+        }
+
+        /* Contact icons */
+        #contact .contact-icon {
+          width: 2.5rem;
+          height: 2.5rem;
+          font-size: 1.125rem;
+        }
+
+        /* Prevent text overflow */
+        #contact .contact-method > div:nth-child(2) {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+
+        /* Social media headings */
+        #contact .contact-method .font-mono {
+          font-size: 0.6875rem;
+          letter-spacing: 0.04em;
+          color: var(--muted-2);
+          margin-bottom: 0.125rem;
+        }
+
+        /* Display complete email address */
+        #contact .contact-method .truncate {
+          white-space: normal;
+          overflow: visible;
+          text-overflow: clip;
+          font-size: clamp(0.8125rem, 3.8vw, 0.875rem);
+        }
+
+        /* Hide inconsistent existing arrows */
+        #contact .contact-method > i {
+          display: none;
+        }
+
+        /* Add matching arrows to all contact cards */
+        #contact .contact-method::after {
+          content: "";
+          width: 0.4375rem;
+          height: 0.4375rem;
+          border: solid var(--muted-2);
+          border-width: 1.5px 1.5px 0 0;
+          transform: rotate(45deg);
+          margin-right: 0.125rem;
+        }
+
+        /* Mobile touch effects */
+        #contact .contact-method:hover {
+          transform: none;
+        }
+
+        #contact .contact-method:active {
+          border-color: var(--accent);
+        }
+
+        /* Footer social media icons */
+        footer .flex-wrap {
+          gap: 0.375rem;
+        }
+
+        footer .flex-wrap > a {
+          flex: 1 1 2.5rem;
+          min-width: 2.5rem;
+          max-width: 2.75rem;
+          height: 2.75rem;
+        }
+      }
+
+      /* Smaller mobile screens */
+
+      @media (max-width: 367px) {
+        #contact .contact-method {
+          grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+          gap: 0.5rem;
+          padding: 0.75rem;
+        }
+
+        #contact .contact-icon {
+          width: 2.25rem;
+          height: 2.25rem;
+        }
+
+        footer .flex-wrap {
+          max-width: 14rem;
+          gap: 0.75rem;
+          margin-inline: auto;
+          justify-content: center;
+        }
+      }
+
+      /* Extra-small mobile screens */
+
+      @media (max-width: 339px) {
+        #contact .contact-method {
+          grid-template-columns: 2.25rem minmax(0, 1fr);
+          padding-inline: 0.625rem;
+        }
+
+        #contact .contact-method::after {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
